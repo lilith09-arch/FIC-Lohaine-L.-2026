@@ -1,0 +1,323 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #0a1a2f, #1b3a5c);
+    color: #ffffff;
+}
+
+/* HEADER */
+header {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid #4da6ff;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #a8d0ff;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+/* BANNER */
+.banner {
+    text-align: center;
+    padding: 100px 20px;
+    background: url('https://images.unsplash.com/photo-1526401485004-2fda9fbe7c72') no-repeat center/cover;
+}
+
+.banner h2 {
+    font-size: 3em;
+}
+
+/* CARDS - MELHORADO */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    color: #4da6ff;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* BASE DOS CARDS */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    color: white;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* ELEMENTOS */
+
+/* ANEMO */
+.anemo {
+    background: linear-gradient(135deg, #6ee7b7, #0f766e);
+}
+
+/* GEO */
+.geo {
+    background: linear-gradient(135deg, #facc15, #92400e);
+}
+
+/* ELECTRO */
+.electro {
+    background: linear-gradient(135deg, #a855f7, #4c1d95);
+}
+
+/* DENDRO */
+.dendro {
+    background: linear-gradient(135deg, #4ade80, #14532d);
+}
+
+/* HYDRO */
+.hydro {
+    background: linear-gradient(135deg, #38bdf8, #0c4a6e);
+}
+
+/* PYRO */
+.pyro {
+    background: linear-gradient(135deg, #f87171, #7f1d1d);
+}
+
+/* CRYO */
+.cryo {
+    background: linear-gradient(135deg, #67e8f9, #164e63);
+}
+
+/* brilho base */
+.card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* brilho ao passar o mouse */
+.card:hover {
+    transform: scale(1.07);
+}
+
+/* camada de brilho animado */
+.card::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+    );
+    transform: rotate(25deg);
+    opacity: 0;
+}
+
+/* animação ao hover */
+.card:hover::after {
+    animation: brilho 1s ease;
+}
+
+@keyframes brilho {
+    0% {
+        transform: translateX(-100%) rotate(25deg);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+/* BASE para permitir animação */
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ========================= */
+/* 🔥 PYRO - FAÍSCAS */
+/* ========================= */
+.pyro::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,120,0,0.6) 2px, transparent 2px);
+    background-size: 30px 30px;
+    animation: sparks 3s linear infinite;
+    top: 0;
+    left: 0;
+}
+
+@keyframes sparks {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* ========================= */
+/* ❄️ CRYO - GELO */
+/* ========================= */
+.cryo::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(255,255,255,0.2) 0px,
+        rgba(255,255,255,0.2) 2px,
+        transparent 2px,
+        transparent 10px
+    );
+    animation: ice 4s linear infinite;
+}
+
+@keyframes ice {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(20px);
+    }
+}
+
+/* ========================= */
+/* 🌪️ ANEMO - VENTO */
+/* ========================= */
+.anemo::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.2),
+        transparent 40px
+    );
+    animation: wind 2s linear infinite;
+}
+
+@keyframes wind {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.pyro:hover { box-shadow: 0 0 20px #ff4500; }
+.hydro:hover { box-shadow: 0 0 20px #00bfff; }
+.anemo:hover { box-shadow: 0 0 20px #00ffcc; }
+.electro:hover { box-shadow: 0 0 20px #a855f7; }
+.dendro:hover { box-shadow: 0 0 20px #22c55e; }
+.cryo:hover { box-shadow: 0 0 20px #7dd3fc; }
+.geo:hover { box-shadow: 0 0 20px #facc15; }
+
+
+h1 {
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 15px;
+  cursor: pointer;
+  background-color: #5260aa;
+  border: none;
+  color: rgb(37, 59, 159);
+  border-radius: 5px;
+}
+
+button:hover {
+  background-color: #3a4e97ea;
+}
+
+.resultado {
+  background: rgb(42, 62, 123);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  padding: 5px 0;
+}
